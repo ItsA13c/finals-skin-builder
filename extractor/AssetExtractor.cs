@@ -4,6 +4,7 @@ using CUE4Parse.Encryption.Aes;
 using CUE4Parse.FileProvider;
 using CUE4Parse.MappingsProvider.Usmap;
 using CUE4Parse.UE4.Assets.Exports;
+using CUE4Parse.UE4.Assets.Exports.Material;
 using CUE4Parse.UE4.Assets.Exports.SkeletalMesh;
 using CUE4Parse.UE4.Assets.Exports.StaticMesh;
 using CUE4Parse.UE4.Assets.Exports.Texture;
@@ -141,6 +142,7 @@ public sealed class AssetExtractor : IDisposable
         var exportOptions = new ExportOptions(
             meshFormat: EMeshFormat.Gltf2,
             textureFormat: ETextureFormat.Png,
+            materialDepth: EMaterialDepth.AllLayers,
             exportMaterials: true);
 
         var catalog = new CosmeticCatalog

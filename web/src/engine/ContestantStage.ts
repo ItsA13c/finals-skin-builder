@@ -454,7 +454,11 @@ export class ContestantStage {
     this.turntable = enabled;
   }
 
-  public async applyLoadout(loadout: ContestantLoadout, catalog: CosmeticCatalog): Promise<void> {
+  public async applyLoadout(
+    loadout: ContestantLoadout,
+    catalog: CosmeticCatalog,
+    showProceduralMannequin = catalog.source === 'demo'
+  ): Promise<void> {
     const seq = ++this.loadSequence;
 
     this.clearContestant();
@@ -468,11 +472,13 @@ export class ContestantStage {
         if (seq !== this.loadSequence) return;
         this.contestantRoot.add(baseMesh);
       } catch (err) {
-        console.warn('[stage] Base body GLB failed, falling back to procedural rig:', err);
-        this.anchors = buildBaseContestantRig(loadout.bodyType, face);
-        this.contestantRoot.add(this.anchors.root);
+        console.warn('[stage] Base body GLB failed:', err);
+        if (showProceduralMannequin) {
+          this.anchors = buildBaseContestantRig(loadout.bodyType, face);
+          this.contestantRoot.add(this.anchors.root);
+        }
       }
-    } else {
+    } else if (showProceduralMannequin) {
       this.anchors = buildBaseContestantRig(loadout.bodyType, face);
       this.contestantRoot.add(this.anchors.root);
     }
