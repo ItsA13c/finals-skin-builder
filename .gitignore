@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+web/dist/
+
+# .NET build outputs
+extractor/bin/
+extractor/obj/
+
+# Extracted game assets (NEVER commit Embark Studios copyrighted assets)
+web/public/extracted/
+extracted/
+*.pak
+*.utoc
+*.ucas
+*.usmap
+*.o.utoc
+*.o.ucas
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
