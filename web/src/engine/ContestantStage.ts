@@ -19,8 +19,8 @@ interface CameraTarget {
 
 const CAMERA_PRESETS: Record<CameraPreset, CameraTarget> = {
   full: {
-    position: new THREE.Vector3(0.5, 1.38, 3.35),
-    target: new THREE.Vector3(0, 0.98, 0),
+    position: new THREE.Vector3(0.55, 1.32, 4.15),
+    target: new THREE.Vector3(0, 1.02, 0),
   },
   portrait: {
     position: new THREE.Vector3(0.18, 1.62, 1.08),
@@ -94,6 +94,9 @@ function createShowroomBackdropTexture(preset: LightingPreset): THREE.CanvasText
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.repeat.x = -1;
+  tex.offset.x = 1;
   return tex;
 }
 
