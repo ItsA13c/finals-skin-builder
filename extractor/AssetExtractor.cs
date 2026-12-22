@@ -222,6 +222,13 @@ public sealed class AssetExtractor : IDisposable
             }
             catch (Exception ex)
             {
+                if (ex.Message.Contains("mapping file is missing", StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new InvalidOperationException(
+                        "THE FINALS packages use UE5 unversioned properties and require a .usmap mappings file. " +
+                        "Place the current season's .usmap file inside extractor/ (auto-detected) or pass --mappings <path/to/file.usmap>.",
+                        ex);
+                }
                 failed++;
                 Console.Error.WriteLine($"[warn] Failed {path}: {ex.Message}");
             }

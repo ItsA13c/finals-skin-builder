@@ -72,15 +72,21 @@ public static partial class PathClassifier
         if (!inCosmeticTree)
             return false;
 
-        // Skip LOD/shadow/proxy/skeleton/physics helper assets
+        // Skip non-mesh assets (data assets, Niagara FX, texture arrays, control rigs, merge targets)
+        if (!looksLikeMesh)
+            return false;
+
+        if (lower.Contains("/meshmerge/") || lower.Contains("/previewmesh/"))
+            return false;
+
         if (fileName.Contains("_skel") || fileName.Contains("_physics") || fileName.Contains("_phys")
             || fileName.Contains("_anim") || fileName.Contains("_lod") || fileName.Contains("_shadow")
-            || fileName.StartsWith("mi_") || fileName.StartsWith("m_") || fileName.StartsWith("t_"))
+            || fileName.Contains("_ctrlrig"))
         {
             return false;
         }
 
-        return looksLikeMesh || ClassifySlot(lower) is not null;
+        return true;
     }
 
     public static bool IsBaseBodyMesh(string virtualPath, out string bodyType)
@@ -95,9 +101,9 @@ public static partial class PathClassifier
         if (!lower.Contains("basebody") && !lower.Contains("base_body") && !lower.Contains("/body/sk_body"))
             return false;
 
-        if (lower.Contains("light") || lower.Contains("_l_") || lower.Contains("_sml"))
+        if (lower.Contains("light") || lower.Contains("_l_") || fileName.EndsWith("_l") || lower.Contains("_sml"))
             bodyType = "light";
-        else if (lower.Contains("heavy") || lower.Contains("_h_") || lower.Contains("_lrg"))
+        else if (lower.Contains("heavy") || lower.Contains("_h_") || fileName.EndsWith("_h") || lower.Contains("_lrg"))
             bodyType = "heavy";
         else
             bodyType = "medium";
@@ -122,13 +128,14 @@ public static partial class PathClassifier
     public static List<string> DetectBodyTypes(string virtualPath)
     {
         var lower = virtualPath.Replace('\\', '/').ToLowerInvariant();
+        var fileName = Path.GetFileNameWithoutExtension(lower);
         var found = new List<string>();
 
-        if (lower.Contains("light") || lower.Contains("_l_") || lower.Contains("/l/"))
+        if (lower.Contains("light") || lower.Contains("_l_") || fileName.EndsWith("_l") || lower.Contains("/l/"))
             found.Add("light");
-        if (lower.Contains("medium") || lower.Contains("_m_") || lower.Contains("/m/"))
+        if (lower.Contains("medium") || lower.Contains("_m_") || fileName.EndsWith("_m") || lower.Contains("/m/"))
             found.Add("medium");
-        if (lower.Contains("heavy") || lower.Contains("_h_") || lower.Contains("/h/"))
+        if (lower.Contains("heavy") || lower.Contains("_h_") || fileName.EndsWith("_h") || lower.Contains("/h/"))
             found.Add("heavy");
 
         return found.Count > 0 ? found : new List<string> { "light", "medium", "heavy" };

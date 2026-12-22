@@ -20,6 +20,16 @@ public static class Program
             return 2;
         }
 
+        if (string.IsNullOrWhiteSpace(config.MappingsPath))
+        {
+            config.MappingsPath = Directory.EnumerateFiles(Directory.GetCurrentDirectory(), "*.usmap").FirstOrDefault()
+                ?? Directory.EnumerateFiles(Path.GetFullPath(".."), "*.usmap").FirstOrDefault();
+            if (config.MappingsPath is not null)
+            {
+                Console.WriteLine($"[init] Auto-detected mappings file: {config.MappingsPath}");
+            }
+        }
+
         try
         {
             using var extractor = new AssetExtractor(config);
